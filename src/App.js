@@ -1,25 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
-
+import styled from "styled-components";
+import Startgame from "./GameComponent2/Startgame";
+import Gameplay from "./GameComponent2/Gameplay";
+import { useState } from "react";
 function App() {
+  const [isGameStarted,SetisGameStarted]=useState(false);
+
+  const toggleGamePlay=()=>{
+    //true hai to false hoga false hai to true ho jayega
+    SetisGameStarted((prev)=>!prev);
+  };
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+ 
+<>
+{/* we will pass the toggleGamePlay() to Startgame */}
+
+ {isGameStarted ? <Gameplay /> : <Startgame toggle={toggleGamePlay} />}
+
+</>
   );
 }
 
 export default App;
+
+
+
